@@ -1,4 +1,4 @@
 export interface LoginUserDto {
-  username: string;
+  identifier: string;
   password: string;
 }

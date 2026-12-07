@@ -30,50 +30,25 @@ function LoginComponent() {
     }));
   };
 
-  // const handleSubmit = async (event: ChangeEvent<HTMLFormElement>) => {
-  //   // Prevent the default page reload
-  //   event.preventDefault();
-  //   /*
-  //     Better to store the JWT as httpOnly cookie on production
-  //   */
-
-  //   console.log('handle Submit logIn Component');
-  //   await usersLogIn()
-  //     .then((res) => {
-  //       localStorage.setItem('token', res.token);
-  //       console.log('logIn test');
-  //     })
-  //     .catch((err) => {
-  //       console.log(err);
-  //     });
-
-  //   // localStorage.setItem('phoneEmailUsername', formData.phoneEmailUsername);
-  //   // localStorage.setItem('password', formData.password);
-  //   // navigate('/home');
-  //   console.dir(formData, { depth: null });
-  // };
-
   const handleSubmit = async (event: ChangeEvent<HTMLFormElement>) => {
     // Prevent the default page reload
     event.preventDefault();
 
-    console.log('handleSubmit');
-
     try {
-      console.log('handle Submit logIn Component');
       const { phoneEmailUsername, password } = formData;
-      const res = await usersLogIn({ username: phoneEmailUsername, password });
-      console.log(res);
+      const res = await usersLogIn({
+        identifier: phoneEmailUsername,
+        password,
+      });
 
       localStorage.setItem('token', res.data.token);
-      console.log('Login successful');
 
-      // navigate("/home");
+      // navigate('/home');
     } catch (error) {
       console.error('Login failed:', error);
     }
 
-    console.dir(formData, { depth: null });
+    // console.dir(formData, { depth: null });
   };
 
   return (
