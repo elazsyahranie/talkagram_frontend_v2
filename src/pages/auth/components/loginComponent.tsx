@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { usersLogIn } from '../../../utils/api/users.api';
 
 function LoginComponent() {
   type FormData = {
@@ -29,21 +30,49 @@ function LoginComponent() {
     }));
   };
 
-  const handleSubmit = (event: ChangeEvent<HTMLFormElement>) => {
+  // const handleSubmit = async (event: ChangeEvent<HTMLFormElement>) => {
+  //   // Prevent the default page reload
+  //   event.preventDefault();
+  //   /*
+  //     Better to store the JWT as httpOnly cookie on production
+  //   */
+
+  //   console.log('handle Submit logIn Component');
+  //   await usersLogIn()
+  //     .then((res) => {
+  //       localStorage.setItem('token', res.token);
+  //       console.log('logIn test');
+  //     })
+  //     .catch((err) => {
+  //       console.log(err);
+  //     });
+
+  //   // localStorage.setItem('phoneEmailUsername', formData.phoneEmailUsername);
+  //   // localStorage.setItem('password', formData.password);
+  //   // navigate('/home');
+  //   console.dir(formData, { depth: null });
+  // };
+
+  const handleSubmit = async (event: ChangeEvent<HTMLFormElement>) => {
     // Prevent the default page reload
     event.preventDefault();
-    // You can add validation, API calls, etc. here
-    // Optional: Reset the form field
-    // setFormData(() => ({
-    //   phoneEmailUsername: '',
-    //   password: '',
-    // }));
-    /* 
-      Better to store the JWT as httpOnly cookie on production
-    */
-    localStorage.setItem('phoneEmailUsername', formData.phoneEmailUsername);
-    localStorage.setItem('password', formData.password);
-    navigate('/home');
+
+    console.log('handleSubmit');
+
+    try {
+      console.log('handle Submit logIn Component');
+      const { phoneEmailUsername, password } = formData;
+      const res = await usersLogIn({ username: phoneEmailUsername, password });
+      console.log(res);
+
+      localStorage.setItem('token', res.data.token);
+      console.log('Login successful');
+
+      // navigate("/home");
+    } catch (error) {
+      console.error('Login failed:', error);
+    }
+
     console.dir(formData, { depth: null });
   };
 
