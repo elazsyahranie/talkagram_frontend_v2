@@ -43,7 +43,7 @@ function LoginComponent() {
 
       localStorage.setItem('token', res.data.token);
 
-      // navigate('/home');
+      navigate('/home');
     } catch (error) {
       console.error('Login failed:', error);
     }
