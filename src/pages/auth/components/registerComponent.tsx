@@ -1,28 +1,42 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
+import { usersRegister } from '../../../utils/api/users.api';
+import { useNavigate } from 'react-router-dom';
 
 function RegisterComponent() {
+  const navigate = useNavigate();
+
   type FormData = {
     firstName: string;
     middleName: string;
     lastName: string;
+    username: string;
     email: string;
+    phone: string;
     password: string;
+    profile: File | null;
+    header: File | null;
   };
 
   const [formData, setFormData] = useState<FormData>({
     firstName: '',
     middleName: '',
     lastName: '',
+    username: '',
     email: '',
+    phone: '',
     password: '',
+    profile: null,
+    header: null,
   });
 
   const formLabels = [
     { label: 'First Name', id: 'firstName', type: 'text' },
     { label: 'Middle Name', id: 'middleName', type: 'text' },
     { label: 'Last Name', id: 'lastName', type: 'text' },
+    { label: 'Username', id: 'username', type: 'text' },
     { label: 'Email', id: 'email', type: 'email' },
+    { label: 'Phone', id: 'phone', type: 'text' },
     { label: 'Password', id: 'password', type: 'password' },
   ];
 
@@ -35,19 +49,47 @@ function RegisterComponent() {
     }));
   };
 
-  const handleSubmit = (event: ChangeEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: ChangeEvent<HTMLFormElement>) => {
     // Prevent the default page reload
     event.preventDefault();
     // You can add validation, API calls, etc. here
-    console.dir(formData, { depth: null });
+    const {
+      firstName,
+      middleName,
+      lastName,
+      email,
+      username,
+      phone,
+      password,
+    } = formData;
+
+    const res = await usersRegister({
+      first_name: firstName,
+      middle_name: middleName,
+      last_name: lastName,
+      password,
+      username,
+      phone,
+      email,
+      role: 'User',
+      // profile: null,
+      // header: null,
+    });
+
+    localStorage.setItem('token', res.token);
+
+    navigate('/home');
+
     // Optional: Reset the form field
-    setFormData(() => ({
-      firstName: '',
-      middleName: '',
-      lastName: '',
-      email: '',
-      password: '',
-    }));
+    // setFormData(() => ({
+    //   firstName: '',
+    //   middleName: '',
+    //   lastName: '',
+    //   username: '',
+    //   email: '',
+    //   phone: '',
+    //   password: '',
+    // }));
   };
 
   return (
