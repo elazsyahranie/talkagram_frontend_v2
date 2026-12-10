@@ -132,17 +132,35 @@ function Home() {
               className="hover:cursor-pointer text-2xl text-black m-3"
               onClick={() => setShowDropdown(!showDropdown)}
             />
-            {showDropdown && (
-              <div className="absolute top-full left-0 w-40 bg-white border rounded shadow">
-                <ul>
-                  <li>
-                    <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                      Profile
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            )}
+            {/* {showDropdown && ( */}
+            <div
+              className={`absolute top-full left-0 w-40 bg-white border rounded-lg shadow ${
+                showDropdown
+                  ? 'opacity-100 scale-100 translate-y-0'
+                  : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
+              }`}
+            >
+              <ul className="mx-2 my-1 border-b">
+                <li>
+                  <button className="block w-full px-4 py-2 text-left rounded-lg text-gray-400">
+                    Profile
+                  </button>
+                </li>
+                <li>
+                  <button className="block w-full px-4 py-2 text-left rounded-lg text-gray-400">
+                    Settings
+                  </button>
+                </li>
+              </ul>
+              <ul className="mx-2 my-1">
+                <li>
+                  <button className="block w-full px-4 py-2 text-left rounded-lg hover:bg-red-200">
+                    Log Out
+                  </button>
+                </li>
+              </ul>
+            </div>
+            {/* )} */}
             <div className="border flex-1 flex mt-1 mb-1 bg-white rounded-full w-full">
               <InlineIcon
                 icon="akar-icons:search"
