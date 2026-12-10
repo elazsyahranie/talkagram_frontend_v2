@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { usersLogIn } from '../../../utils/api/users.api';
 
 function LoginComponent() {
+  const navigate = useNavigate();
+
   type FormData = {
     phoneEmailUsername: string;
     password: string;
@@ -18,8 +20,6 @@ function LoginComponent() {
     { label: 'Phone/Email/Username', id: 'phoneEmailUsername', type: 'text' },
     { label: 'Password', id: 'password', type: 'password' },
   ];
-
-  const navigate = useNavigate();
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
