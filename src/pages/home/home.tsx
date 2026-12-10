@@ -2,8 +2,10 @@ import { InlineIcon } from '@iconify/react';
 import { useState } from 'react';
 // import type { ChangeEvent } from 'react';
 import './home.css';
+import { useNavigate } from 'react-router-dom';
 
 function Home() {
+  const navigate = useNavigate();
   // const [chat, setChat] = useState('');
   // console.log(chat);
 
@@ -31,6 +33,12 @@ function Home() {
   // console.dir(selectedChat, { depth: null });
 
   const [showDropdown, setShowDropdown] = useState(false);
+
+  const handleLogOut = () => {
+    // props.socket.emit("disconnect-server", { userId });
+    localStorage.clear();
+    navigate('/', { replace: true });
+  };
 
   // const handleChooseChat = (event: ChangeEvent<HTMLFormElement>) => {
 
@@ -142,19 +150,22 @@ function Home() {
             >
               <ul className="mx-2 my-1 border-b">
                 <li>
-                  <button className="block w-full px-4 py-2 text-left rounded-lg text-gray-400">
+                  <button className="hover:cursor-pointer block w-full px-4 py-2 text-left rounded-lg text-gray-400">
                     Profile
                   </button>
                 </li>
                 <li>
-                  <button className="block w-full px-4 py-2 text-left rounded-lg text-gray-400">
+                  <button className="hover:cursor-pointer block w-full px-4 py-2 text-left rounded-lg text-gray-400">
                     Settings
                   </button>
                 </li>
               </ul>
               <ul className="mx-2 my-1">
                 <li>
-                  <button className="block w-full px-4 py-2 text-left rounded-lg hover:bg-red-200">
+                  <button
+                    className="hover:cursor-pointer block w-full px-4 py-2 text-left rounded-lg hover:bg-red-200"
+                    onClick={() => handleLogOut()}
+                  >
                     Log Out
                   </button>
                 </li>
