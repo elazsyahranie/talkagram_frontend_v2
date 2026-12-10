@@ -30,6 +30,8 @@ function Home() {
   });
   // console.dir(selectedChat, { depth: null });
 
+  const [showDropdown, setShowDropdown] = useState(false);
+
   // const handleChooseChat = (event: ChangeEvent<HTMLFormElement>) => {
 
   // };
@@ -119,16 +121,28 @@ function Home() {
 
   return (
     <>
-      <div className="flex text-black h-screen">
+      <div className="relative flex text-black h-screen">
         <div className="w-[30%] h-screen  bg-gray-100 border-r border-gray-500 overflow-hidden">
           <h1 className="text-4xl ms-2 my-3 font-bold text-sky-700">
             Talkagram
           </h1>
-          <div className="flex ms-2 me-4 my-3">
+          <div className="relative flex ms-2 me-4 my-3">
             <InlineIcon
               icon="material-symbols:menu"
-              className="text-2xl text-black m-3"
+              className="hover:cursor-pointer text-2xl text-black m-3"
+              onClick={() => setShowDropdown(!showDropdown)}
             />
+            {showDropdown && (
+              <div className="absolute top-full left-0 w-40 bg-white border rounded shadow">
+                <ul>
+                  <li>
+                    <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+                      Profile
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            )}
             <div className="border flex-1 flex mt-1 mb-1 bg-white rounded-full w-full">
               <InlineIcon
                 icon="akar-icons:search"
